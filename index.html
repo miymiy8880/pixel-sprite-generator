@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Sprite Fabricator</title>
+    <style>
+        body {
+            background-color: #0b0b0f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #fff;
+        }
+        h1 {
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 40px);
+            grid-template-rows: repeat(7, 40px);
+            gap: 2px;
+            background-color: #111;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .cell {
+            width: 40px;
+            height: 40px;
+            transition: background-color 0.2s ease;
+        }
+        button {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: inherit;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SPRITE FABRICATOR</h1>
+    
+    <div class="grid" id="spriteGrid"></div>
+    
+    <button onclick="fabricateSprite()">FABRICATE NEW</button>
+
+    <script>
+        // A list of vibrant retro colors to choose from
+        const COLORS = ["#FF0055", "#00FFCC", "#9900FF", "#FF9900", "#00FF66"];
+
+        function fabricateSprite() {
+            const gridContainer = document.getElementById("spriteGrid");
+            gridContainer.innerHTML = ""; // Clear the old sprite first
+            
+            // Pick one random color for this specific sprite
+            const randomColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+            const gridSize = 7;
+
+            // Generate row by row
+            for (let row = 0; row < gridSize; row++) {
+                let rowCells = [];
+
+                // 1. Generate random layout for the left side (columns 0, 1, 2, 3)
+                for (let col = 0; col < 4; col++) {
+                    // Math.random() < 0.5 gives a 50% chance of being filled (1) or empty (0)
+                    let isFilled = Math.random() < 0.5 ? 1 : 0;
+                    rowCells.push(isFilled);
+                }
+
+                // 2. Mirror it to create perfect symmetry! 
+                // We take columns [2, 1, 0] and attach them to the end
+                let fullRow = rowCells.concat([rowCells[2], rowCells[1], rowCells[0]]);
+
+                // 3. Create the HTML boxes and put them on the screen
+                fullRow.forEach(cell => {
+                    const cellDiv = document.createElement("div");
+                    cellDiv.className = "cell";
+                    
+                    if (cell === 1) {
+                        cellDiv.style.backgroundColor = randomColor;
+                    } else {
+                        cellDiv.style.backgroundColor = "#1a1a1a";
+                    }
+                    
+                    gridContainer.appendChild(cellDiv);
+                });
+            }
+        }
+
+        // Run the function once automatically when the page first loads
+        fabricateSprite();
+    </script>
+</body>
+</html>
